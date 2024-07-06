@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/fb459dd3-a6c1-4e3e-8487-edbd18be171a" alt="Figure 3.5: S4 is off and D2 and D3 is active (Mitra & Chowdhuri, 2016)" />
+</div>
+
 ## Introduction:
 The configuration of power conversion devices encompasses a variety of fields from electrical engineering (Hart, p.1). Power conversion is present in power electronics application in both high-power conversion equipment and in day-to-day equipment. Amongst its many applications, it includes an ac (Alternating current) to dc (Direct current), dc to ac, and unregulated to regulated dc voltage conversion (Hart, p.1). 
 
