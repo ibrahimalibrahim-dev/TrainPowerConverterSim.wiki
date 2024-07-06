@@ -365,92 +365,121 @@ Table 2.1: Truth Table of SA and SB.
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/213ed9ae-43aa-4561-8d17-0883d6507a5b)
 
 
-<p align="center">
+<div align="center">
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/81363578-81d0-4989-ad5e-6725943434f4)
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/81363578-81d0-4989-ad5e-6725943434f4" />
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/1e95e134-3f86-420b-a248-5dc0a6d0a12f)
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/1e95e134-3f86-420b-a248-5dc0a6d0a12f" />
 
 Figure 2.1.1: The normal (left circuit) and faulty (right circuit) topologies of T1 for signal command 1010 and 1000.
 
-</p>
 
-<p align="center">
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/bf40088c-807d-4707-8fe4-ab5b79fdd3c7)
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/bf40088c-807d-4707-8fe4-ab5b79fdd3c7" />
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/618b86b1-d7c1-4c64-8a2d-9ab91df49313)
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/618b86b1-d7c1-4c64-8a2d-9ab91df49313" />
 
 Figure 2.1.2: The normal (left circuit) and faulty (right circuit) topologies of T1 for signal command 1001.
 
-</p>
 
-<p align="center">
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/229e0d49-93fc-44af-a0f6-42b829ed8e9e)
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/229e0d49-93fc-44af-a0f6-42b829ed8e9e" />
 
 Figure 2.1.3: Paper’s simulation in both states of T1 (IGBT open-circuit t = 1 s): (a) Grid voltage and catenary current waveforms (UN/V,iN/V), (b) DC-link voltage waveform (Udc/V).
 
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/14c06276-44cf-43f9-9585-709962e4ef8a)
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/11b26c11-644e-4a55-8685-d4dbc642d091)
+
+
+
+
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/14c06276-44cf-43f9-9585-709962e4ef8a" />
+
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/11b26c11-644e-4a55-8685-d4dbc642d091" />
 
 Figure 2.2.1: The normal (left circuit) and faulty (right circuit) topologies of D1 for signal command 1010.
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/827e5acf-b0ff-477e-b8f7-59cd3d665e11)
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/700ff48b-cb75-4caf-a91d-589d611ced07)
+
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/827e5acf-b0ff-477e-b8f7-59cd3d665e11" />
+
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/700ff48b-cb75-4caf-a91d-589d611ced07" />
 
 Figure 2.2.2: The normal (left circuit) and faulty (right circuit) topologies of D1 for signal command 1001 and 1000.
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/92dc8015-9dc3-4391-aaa3-8e186b9177a2)
+
+
+
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/92dc8015-9dc3-4391-aaa3-8e186b9177a2" />
 
 Figure 2.2.3: Paper’s Simulation in both states of D1 (Diode open-circuit t = 1s): (a) Grid voltage and catenary current waveforms (UN/V,iN/V), (b) input voltage of the rectifier (Uab/V).
 
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/f4ff51de-bac3-4795-bb9b-317fffd3af50)
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/f4ff51de-bac3-4795-bb9b-317fffd3af50" />
 
 Figure 2.4.1: Traction Circuit constructed in Simulink.
 
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/9b619891-9752-480f-b22d-763c0042e39b)
+
+
+
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/9b619891-9752-480f-b22d-763c0042e39b" />
 
 Figure 2.4.2: SIMULINK’s catenary Current waveform when T1 when it is optimal (t = 0s) and when it is faulty (t = 0.25s).
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/3378e8cd-c461-4ebc-82c3-7101997232a7)
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/3378e8cd-c461-4ebc-82c3-7101997232a7" />
 
 Figure 2.4.3: SIMULINK’s Grid Voltage UN.
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/a11756af-fece-4c9f-8285-ae0792454bce)
+
+
+
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/a11756af-fece-4c9f-8285-ae0792454bce" />
 
 Figure 2.4.4: SIMULINK’s Pulse generated at T1.
 
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/8aced6a4-50cb-41fa-9287-18e251261f3f)
+
+
+
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/8aced6a4-50cb-41fa-9287-18e251261f3f" />
 
 Figure 2.4.5: SIMULINK’s DC-link voltage Udc waveform.
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/d4b4f530-9383-4d94-bcbb-71f82c3a68ab)
+
+
+
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/d4b4f530-9383-4d94-bcbb-71f82c3a68ab" />
 
 Figure 3.1: PWM boost rectifier (Mitra & Chowdhuri, 2016)
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/3188b3ee-b8f7-4474-8430-fcdeef87ecff)
+
+
+
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/3188b3ee-b8f7-4474-8430-fcdeef87ecff" />
 
 Figure 3.2: S2 is on and D4 is active (Mitra & Chowdhuri, 2016)
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/59696807-497e-4c38-b9f3-820375d86bb9)
+
+
+
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/59696807-497e-4c38-b9f3-820375d86bb9" />
 
 Figure 3.3: S4 is off and D1 and D4 is active (Mitra & Chowdhuri, 2016)
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/781733b0-9500-40c4-937d-c2902a85c81a)
+
+
+
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/781733b0-9500-40c4-937d-c2902a85c81a" />
 
 Figure 3.4: S4 is on and D2 is active (Mitra & Chowdhuri, 2016)
 
 
-![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/f1216781-6a20-408d-9786-c2ed59498aa1)
+
+
+<img src="https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/f1216781-6a20-408d-9786-c2ed59498aa1" />
 
 Figure 3.5: S4 is off and D2 and D3 is active (Mitra & Chowdhuri, 2016)
-</p>
+</div>
 
 
 ## References:
