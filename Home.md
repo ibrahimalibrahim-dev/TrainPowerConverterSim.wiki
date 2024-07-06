@@ -1,66 +1,19 @@
-### Current Equations
-
-$$ \hat{i}_{NT1} $$ 
-
-$$ = \frac{S_1 S_2 U_{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right) $$
-
-î_{NT1} = (S₁ S₂ U_dc) / R_N * (1 - e^(-R_N / L_N * t))
-
-
-$$
-\hat{i}_{NT1} = \frac{S_1 S_2 U_{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right)
-$$
-
-
-$\hat{i}_{NT_1} $
- $= \frac{S_1 S_2 U_{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right)$
-
-$$
-\hat{i}_{NT_2} = -\frac{S_2 (S_1 + \delta) U_{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right)
-$$
-
-$$
-\hat{i}_{NT_3} = -\frac{S_3 S_4 U_{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right)
-$$
-
-$$
-\hat{i}_{NT_4} = \frac{S_4 (S_3 + \delta) U_{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right)
-$$
-
-### Delta Conditions
-
-$$
-\delta = 1 \iff \dot{i}_{N} > 0
-$$
-
-$$
-\delta = 0 \iff \dot{i}_{N} < 0
-$$
-
-### Maximum Current
-
-$$
-\left[\hat{i}_{NT_n}\right]_{\text{max}} = \frac{U_{dc}}{R_N}
-$$
-
-
-
 ## Current Equations
 
 $$
-\hat{i}_{NT_1} = \frac{S_1 S_2 U_{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right)
+\hat{i} _{NT1} = \frac{S_1 S_2 U _{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right) 
 $$
 
 $$
-\hat{i}_{NT_2} = -\frac{S_2 (S_1 + \delta) U_{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right)
+\hat{i} _{NT_2} = -\frac{S_2 (S_1 + \delta) U _{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right)
 $$
 
 $$
-\hat{i}_{NT_3} = -\frac{S_3 S_4 U_{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right)
+\hat{i}_{NT_3} = -\frac{S_3 S_4 U _{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right)
 $$
 
 $$
-\hat{i}_{NT_4} = \frac{S_4 (S_3 + \delta) U_{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right)
+\hat{i}_{NT_4} = \frac{S_4 (S_3 + \delta) U _{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right)
 $$
 
 ## Delta Conditions
@@ -76,7 +29,7 @@ $$
 ## Maximum Current
 
 $$
-\left[\hat{i}_{NT_n}\right]_{\text{max}} = \frac{U_{dc}}{R_N}
+\left[\hat{i} _{NT_n}\right] _{\text{max}} = \frac{U _{dc}}{R_N}
 $$
 
 
