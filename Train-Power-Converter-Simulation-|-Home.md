@@ -26,7 +26,7 @@ In contrast with diodes, IGBTs are able to control their turn-on and turnoff sta
 Both IGBTs and diodes in the traction circuit are assumed to be ideal components.
 Via the agency of MATLAB’s Simulink simulator, this type of rectifier in electric trains is investigated amongst all parts involved in the procedure. Despite the circuit’s slight modification for simulation purposes, the paper is closely followed.
 
-### First Paper:
+## First Paper:
 
 The rectifier is exploited to govern both the active and reactive power flowing through grid to establish a unity power factor activity in addition to regulating the dc-link Voltage $U_{dc}$. Figure 2.1 displays the grid voltage $U_N$  and catenary current $i_N$. RN and $L_N$ are the traction winding leakage resistance and inductance, respectively. Uab is the rectifier’s input voltage where $C_2$ and $L_2$ are the series resonant circuit capacitance and inductance, respectively. The dc-link capacitance is $C_d$.
 
@@ -71,33 +71,50 @@ Revisiting figure 2.1.1, the right-sided circuit showcases the current when $T_1
 The reasoning behind it lies with command signal itself. Examining the command signal 1010, the combination of having a HIGH command signal to $T_1$ while simulatively $T_1$ being faulty allows the energy stored in the inductor to be released. Since the inductor current cannot rapidly change, it must flow through $D_2$ after $D_3$.
 
 
-In this case, the dc-link capacitor is charged by both the inductor and grid voltage, concurrently. This results in the catenary current to decline in amplitude and the dc-link voltage Udc to rise. Since the amplitude of the catenary current is reducing, the amplitude increase of the dc-link is limited. That limitation is based entirely on the load. Coincidentally, the same analysis for command signals 1000 can be drawn from the analysis of command signals 1010. Since $T_3$ is unused in both conditions of $T_1$, the same conclusion reached when the command is 1010 is the conclusion when it is 1000.
+In this case, the dc-link capacitor is charged by both the inductor and grid voltage, concurrently. This results in the catenary current to decline in amplitude and the dc-link voltage $U_{dc}$ to rise. Since the amplitude of the catenary current is reducing, the amplitude increase of the dc-link is limited. That limitation is based entirely on the load. Coincidentally, the same analysis for command signals 1000 can be drawn from the analysis of command signals 1010. Since $T_3$ is unused in both conditions of $T_1$, the same conclusion reached when the command is 1010 is the conclusion when it is 1000.
 
 
-**Command signals 1001: ** Moving to figure 2.1.2, the left-sided circuit shows the topology for command signals 1001, with respect to $s_1$ - $s_4$, when switch $T_1$ is operating in an optimal condition. The command signals enable switches $T_1$ and $T_4$ while disabling $T_2$ and $T_3$. When $T_1$ is functioning accordingly, $i_N$ bypasses $T_4$ and $T_1$ by flowing through the dc-link capacitor. In this instant, the inductor is charged by both $U_{ab}$ and $U_{dc}$, leading to energy being stored. Subsequently, the voltage of the dc-link reduces while the amplitude of $i_N$ greatly increases.
+**Command signals 1001:** Moving to figure 2.1.2, the left-sided circuit shows the topology for command signals 1001, with respect to $s_1$ - $s_4$, when switch $T_1$ is operating in an optimal condition. The command signals enable switches $T_1$ and $T_4$ while disabling $T_2$ and $T_3$. When $T_1$ is functioning accordingly, $i_N$ bypasses $T_4$ and $T_1$ by flowing through the dc-link capacitor. In this instant, the inductor is charged by both $U_{ab}$ and $U_{dc}$, leading to energy being stored. Subsequently, the voltage of the dc-link reduces while the amplitude of $i_N$ greatly increases.
 
 
 Revisiting figure 2.1.2, the right-sided circuit showcases the current when $T_1$ is faulty for the same command signal. In this arrangement, $i_N$ only bypasses $T_4$ and $D_2$. This allows the inductor to be charged by the grid voltage only, permitting an increase of catenary-current’s amplitude. 
-The analysis of these two command signal arrangements highlights that a faulty T1 does not necessarily lead to $i_N$ decreasing in amplitude. Equivalently, a perfectly functioning $T_1$ does not necessary lead to $i_N$ increasing in amplitude.
+The analysis of these two command signal arrangements highlights that a faulty $T_1$ does not necessarily lead to $i_N$ decreasing in amplitude. Equivalently, a perfectly functioning $T_1$ does not necessary lead to $i_N$ increasing in amplitude.
 
 
-Although the paper does not mention it due to its trivialness, it should be noted that command signals discussed intentionally start with 10xx. Since $T_1$ is under scrutiny, command signals 01xx, where xx could be any binary combination, would defeat the purpose since the faulty and optimal status of the switch would constantly give out the same circuit analysis. As for 00xx and 11xx, the switching characterization of SA and SB should be referred to as it defines the scheme.  
+Although the paper does not mention it due to its trivialness, it should be noted that command signals discussed intentionally start with 10xx. Since $T_1$ is under scrutiny, command signals 01xx, where xx could be any binary combination, would defeat the purpose since the faulty and optimal status of the switch would constantly give out the same circuit analysis. As for 00xx and 11xx, the switching characterization of $S_A$ and $S_B$ should be referred to as it defines the scheme.  
 
 
 Part (a) of Figure 2.1.3 visualizes the catenary current and the dc-link voltage waveforms during both states of $T_1$ for commands 1010 and 1000. It is apparent that only when T1 is faulty that the waveform’s negative cycle gets distorted due to an amplitude decrease. Part (b) of the figure displays $U_{dc}$, concentrating on the period at which the amplitude increases as a consequence of the dc-link capacitor being charged by both the inductor and grid voltage. 
 
 
-As for 1000, $i_N$ and Udc waveforms are the same but with T1 periods swapped around.
+As for 1000, $i_N$ and $U_{dc}$ waveforms are the same but with $T_1$ periods swapped around.
 
 
-	Diode Open-Circuit Fault Analysis:
-Similar to IGBT analysis, the switch is investigated, particularly the diodes, under optimal and faulty conditions. Similar to before, although only switch SA , particularly D1, is focused on, the same analysis can be extended to the rest of the switches. 
-In contrast with IGBT analysis, diode analysis is only affected when the iN is positive, since negative catenary current always bypasses through T1 regardless of the D1 being faulty, resulting in a consistently normal waveform for the negative half of the cycle. Therefore, the analysis of each circuit topology in this section is focused on only when the catenary current is positive. It is crucial to highlight that diode analysis is completely different to the IGBT analysis despite them being both from the same circuit. This difference is unraveled by inspecting figures 2.2.1 and 2.2.2.
+### Diode Open-Circuit Fault Analysis:
 
-	Open-Switch Fault Detection:
+Similar to IGBT analysis, the switch is investigated, particularly the diodes, under optimal and faulty conditions. Similar to before, although only switch $S_A$, particularly $D_1$, is focused on, the same analysis can be extended to the rest of the switches. 
+
+
+In contrast with IGBT analysis, diode analysis is only affected when the $i_N$ is positive, since negative catenary current always bypasses through $T_1$ regardless of the $D_1$ being faulty, resulting in a consistently normal waveform for the negative half of the cycle. Therefore, the analysis of each circuit topology in this section is focused on only when the catenary current is positive. It is crucial to highlight that diode analysis is completely different to the IGBT analysis despite them being both from the same circuit. This difference is unraveled by inspecting figures 2.2.1 and 2.2.2.
+
+*Command signals 1010, 1001 and 1000:* Beginning with left circuit in figure 2.2.1, the circuit shows the topology for command signals 1010, with respect to $s_1$ - $s_4$, when switch $D_1$ is operating in an optimal condition. The command signals enable switches $T_1$ and $T_3$ while disabling $T_2$ and $T_4$. Particularly, $i_N$ can only leave from point a through $D_1$. The positive current begins from the source, goes through $D_1$, and returns to the source by flowing through $T_3$. This results in the grid voltage $U_N$ charging the inductor, easing the process of energy storage. This entails an amplitude increase of the catenary current, leading to the energy in the dc-link capacitor to be released to the load. Therefore, the voltage across the dc-link reduces.
+
+
+However, when $D_1$ is faulty, the catenary current does not have any path to bypass $s_1$ as shown in the right-sided circuit of figure 2.2.1. The only other path it can flow through is via $T_3$. Nonetheless, an instantaneous change in inductor current can lead to a sharp increase of inductor voltage. 
+
+
+Moreover, in accordance to Kirchhoff’s law, an abrupt voltage rise in a rectifier can result in stress on either switch on leg A. Figure 2.2.3 demonstrates the severity of the situation when the catenary current is open resulting in a 50,000 volts in a fraction of a second. Given that IGBT’s rated blocking voltage is 6.5 kilovolts, the abnormal voltage stress can result in an IGBT overvoltage-failure. Therefore, diode open-circuit fault is amongst the most hazardous faults in a traction converter. 
+Similar hazardous faults are faced for command signals 1001 and 1000 when D1 is faulty, presented in figure 2.2.2.
+
+### Open-Switch Fault Detection:
+
 Two techniques are used to locate the faulty switch out of the four in the circuit: system residual generation and command-swap. Although the paper does not give the second technique a name, command-swap fits its function as a name. 
+
+
 Only the derivation result of each expression is mentioned. For the full derivation, the paper should be referred to.
-Beginning with the first technique, the system residual expression for each Tn switch being faulty are:
+
+
+Beginning with the first technique, the system residual expression for each $T_n$ switch being faulty are:
 
 $$
 \hat{i} _{NT1} = \frac{S_1 S_2 U _{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right) 
@@ -115,7 +132,7 @@ $$
 \hat{i}_{NT_4} = \frac{S_4 (S_3 + \delta) U _{dc}}{R_N} \left(1 - e^{-\frac{R_N}{L_N}t}\right)
 $$
 
-Where ▁sn is NOT sn (which corresponds to a specific switch command) and the auxiliary binary variable δ is defined as:
+Where <ins>$s_n$</ins> is NOT $s_n$ (which corresponds to a specific switch command) and the auxiliary binary variable δ is defined as:
 
 $$
 \delta = 1 \iff \dot{i}_{N} > 0
@@ -133,14 +150,25 @@ $$
 
 
 Since the maximum value depends only on the dc-link voltage and traction winding resistance, the detection process becomes easy. As an example, typical dc-link voltage and winding resistance are 2700 to 3600 volts and 0.068 Ω, respectively. Therefore, the system residual becomes extremely large, which directly aids detectability.
-Although the system residual value can detect a fault, it does not specifically identify which of the four switches is faulty, since switches T1 and T4 both give a negative value while switches T2 and T3 both give a positive value. That is where the second technique fits in.
-For the command-swap technique, the method proposed to identify faulty IGBT is through switching the current command signal pattern to the command signal 1010 after a fault detection. As a consequence, the system residual becomes a zero only if T2 or T4 were originally faulty. However, if switches T1 or T3 were originally faulty, the residual system value would remain the same. 
+
+
+Although the system residual value can detect a fault, it does not specifically identify which of the four switches is faulty, since switches $T_1$ and $T_4$ both give a negative value while switches $T_2$ and $T_3$ both give a positive value. That is where the second technique fits in.
+
+
+For the command-swap technique, the method proposed to identify faulty IGBT is through switching the current command signal pattern to the command signal 1010 after a fault detection. As a consequence, the system residual becomes a zero only if $T_2$ or $T_4$ were originally faulty. However, if switches $T_1$ or $T_3$ were originally faulty, the residual system value would remain the same. 
+
+
 As for the fault diagnosis time, the paper should be referred to concerning it. Since the main troubleshooting technique is already discussed, the fault diagnosis time is left out due to its irrelevance.
 
 
-	MATLAB Simulation:
+## MATLAB Simulation: 
+
 To simulate the theoretical part, the traction circuit is constructed in MATLAB’s Simulink as illustrated in figure 2.4.1. Due to Simulink’s environment, extra blocks were necessary to be included into the circuit in order for the simulation to run, such as a solver configuration block and tools converters. Moreover, scope blocks are added to verify the waveforms at certain points in the circuit.
+
+
 Starting from the left side of the circuit, the grid voltage is shown. Since ground must be included into the circuit under SIMULINK’s environment, the grid voltage is split into two to satisfy such a requirement. 
+
+
 In the paper, the grid voltage UN is taken to be 1550 Vrms. However, due to MATLAB’s interface, AC source voltages do not take in RMS values. Therefore, under trial and error, the AC voltage source is estimated to be 2107 V, which is verified to be 1550 when converted back to RMS format as shown in the circuit.
 Revisiting the beginning of circuit analysis, the command signal is considered to be 1010 when T1 is under investigation. To replicate that instant, the simulation is set to 0.5 seconds where the first 0.25 seconds corresponds to the IGBT functions accordingly (15 V is applied to T1) while the second half is when T1 open-circuited (0 V is applied to T1). In particular, 15 V is chosen since it is the recommended voltage at IGBT’s gate. In contrast to T1, T2 is fed a constant 15 V while T3 and T4 are open circuited (grounded). The rest of the component values are taken from the paper which are irrelevant to the discussion.
 
