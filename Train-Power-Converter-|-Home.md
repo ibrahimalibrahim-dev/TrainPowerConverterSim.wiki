@@ -28,7 +28,7 @@ Via the agency of MATLAB’s Simulink simulator, this type of rectifier in elect
 
 ## First Paper:
 
-The rectifier is exploited to govern both the active and reactive power flowing through grid to establish a unity power factor activity in addition to regulating the dc-link Voltage $U_{dc}$. Figure 2.1 displays the grid voltage $U_N$  and catenary current $i_N$. RN and $L_N$ are the traction winding leakage resistance and inductance, respectively. Uab is the rectifier’s input voltage where $C_2$ and $L_2$ are the series resonant circuit capacitance and inductance, respectively. The dc-link capacitance is $C_d$.
+The rectifier is exploited to govern both the active and reactive power flowing through grid to establish a unity power factor activity in addition to regulating the dc-link Voltage $U_{dc}$. Figure 2.1 displays the grid voltage $U_N$  and catenary current $i_N$. RN and $L_N$ are the traction winding leakage resistance and inductance, respectively. $U_{ab}$ is the rectifier’s input voltage where $C_2$ and $L_2$ are the series resonant circuit capacitance and inductance, respectively. The dc-link capacitance is $C_d$.
 
  
 The switching functions are characterized as
@@ -228,8 +228,10 @@ $$ V_C = m_a V_{DC} $$
 
 
 Where $m_a$ is the amplitude of modulation index, which is $\frac{V_{sin}}{V_{tri}}$. Considering the voltage across the switches is important for the power loss across the entire system as it would determine the efficiency of this design due to switches not being ideal. 
-Case 1: Switch S2 ON (Figure 3.2)
-When S2 is ON, the capacitor and load would be shortened and diode D4 would be active there for VC = 0. The voltage across the inductor can be expressed as:
+
+
+**Case 1: Switch $S_2$ ON (Figure 3.2)**
+When $S_2$ is ON, the capacitor and load would be shortened and diode $D_4$ would be active there for VC = 0. The voltage across the inductor can be expressed as:
 
 
 $$ V_S = L_S \frac{di_S}{dt} + V_C $$
@@ -243,11 +245,14 @@ This can be written as
 
 $$ I_2 - I_1 = \frac{V_S T_{on}}{L_S} $$
 
-where I1 is the initial current of the inductor before switch S2 turns on and I2 is the final current of the inductor during the ON period. 
+where $I_1$ is the initial current of the inductor before switch $S_2$ turns on and $I_2$ is the final current of the inductor during the ON period. 
 
 
-Case 2: Switch S2 OFF (Figure 3.3)
-When S2 is off, diode D1 is active. From here diodes D1 and D4 are active, leading to the current being guided through the load and where the capacitor begins to charge. As discussed before this is one half of the full wave bridge rectifier. Therefore, this drives a positive voltage of the source with the voltage across the load and the capacitor being equivalent expressed as VC = VDC. The corresponding voltage through the inductor is:
+**Case 2: Switch S2 OFF (Figure 3.3)**
+When S2 is off, diode $D_1$ is active. From here diodes $D_1$ and $D_4$ are active, leading to the current being guided through the load and where the capacitor begins to charge. As discussed before this is one half of the full wave bridge rectifier. 
+
+
+Therefore, this drives a positive voltage of the source with the voltage across the load and the capacitor being equivalent expressed as $V_C$ = $V_{DC}$. The corresponding voltage through the inductor is:
 
 $$ V_S = L_S \frac{di_S}{dt} + V_{DC} $$
 
@@ -281,45 +286,96 @@ $$ \frac{V_S}{1 - D} = V_{DC} $$
 
 From the given voltage input to output equation that had just been derived it is more apparent that the circuit, as a whole, creates a PWM and in turn creates a boost converter. 
 
-Case 3: Switch S4 ON (Figure 3.4)
+**Case 3: Switch S4 ON (Figure 3.4)**
 
 The same theory applies to this case as it did for case 1 as the load and capacitor is shorted with the there being the same change in current across the inductor as was observed from case 1.
-Case 4: Switch S4 ON (Figure 3.5)
+
+**Case 4: Switch S4 ON (Figure 3.5)**
+
 The same theory applies to this case as it did for case 2 as negative voltage redirects to the same direction giving the load and capacitor a positive voltage signal rather than a negative one.
 
-Power Factor:
+**Power Factor:**
 
 The Power Factor of a load is designed as the ratio of average power to apparent power. As shown in the equation: 
 
 $$ \text{pf} = \frac{P}{S} = \frac{P}{V_{RMS} I_{RMS}} $$
 
 with P as power and S being apparent power. In sinusoidal AC circuits, the calculation from the given power factor equation becomes pf = cos θ (Hart, p.1). It is important to note that apparent power in AC circuits is the magnitude of complex power. Power factor is the measure of evaluating how effectively the incoming electrical power is being utilized in an electrical system. Therefore, from an intuitive understanding, the higher the power factor is, the more efficient the electrical system is.
-Phasors:
+
+**Phasors:**
+
 In the paper, the controller is implemented by inserting a loop for reference input of phase angle. The phase angle is compared to the actual phase angle for a working circuit so that the users of the circuit could adjust the design to operate at any power factor. A general phasor diagram for the converter is shown in Figure 3 where a lag can be seen between the source current and the voltage source itself by a phase of θ. 
-4.	Conclusion:
+
+## Conclusion:
 The first paper showcases a developed approach to diagnosing open-switch faults in single-phase PWM rectifiers, using two simple techniques, as presented. The procedure requires no extra hardware aside from command signals, and measurements of the catenary current and dc-link voltage, which happens to be available in high-speed trains. 
 Therefore, the method is independent of the system load and grid voltage. However, the method is only in effect when the IGBT is gated. Due to the rectifier's dependence on command signals, it cannot work as a full diode bridge.
+
+
 The system residual for each switch is continuously compared against the threshold until a fault is detected. Following that, a command-swap is applied to specifically locate the faulty switch. The diagnosis procedure is solid with minimum requirements. Only a single threshold value is needed for all four switches. 
+
+
 In regard to the simulation, it is hypothesized that only due to SIMULINK’s non-ideal component characteristics did the discrepancy occur. Due to the discrepancy, other analyses investigating the robustness of the circuit were not achieved. In addition to that, an implementation of a train model using MATLAB’s vehicle simulation, where natural forces would act on it similar to how they would in real trains, was in place. This would essentially fully simulate the system both in terms of circuit practicality and in-motion simulation, which would enable further conclusions to be drawn. Despite the obstacle faced with the simulation, the theoretical aspect still holds. 
+
+
 Following this, the second paper is selected due to its resemblance to the topic of the traction. In doing so, the techniques learnt in the first paper can still be put into use.
+
+
 The purpose of the circuit is to convert the AC power to DC power in a controlled manner. In addition to conversion, DC output is regulated by PWMs which can be output within a range of 0 volts to a value above the rectified voltage source. 
+
+
 The different types of applications for the PWM rectifier are highlighted. From the analysis, the flexibility of the rectifier is apparent since it can operate under various modes of operations. Moreover, the flexibility can be further improved by adding in a control of input phase angle. This would ease the tracking process of the required phase angle, which is generally solely dependent on the user’s specific requirement. Although a simulation is not made possible, the theory is discussed in detail.
+
+
 Viewing the two papers, a comprehensive understanding of rectifiers can be formed adequately.
 
-
+## Figures and Tables:
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/ed2ae704-ea6e-424a-91c1-fa3b2d4b095f)
+
+<p align="center">
+Figure 1.1: Anatomy of an electric train (McFadden, 2020).
+</p>
+
+
 
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/d78519c8-8740-47f0-ab45-5a96bef1a9f6)
 
+<p align="center">
+Figure 1.2: Diode’s non-ideal and ideal current-voltage characteristic, respectively (Hart, p.6).</p>
+
+
+
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/92c204bc-9d2e-48e5-83b2-63b1adb68303)
+
+<p align="center">
+Figure 1.3: IGBT’s non-ideal and ideal current-voltage characteristic, respectively (Hart, p.10).</p>
+
+
 
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/3ce1968c-d336-4f21-a82c-3a5f8f4c0947)
 
+<p align="center">
+Figure 2.1: Topology of the single-phase PWM rectifier circuit.
+</p>
+
+
+<p align="center">
+Table 2.1: Truth Table of SA and SB.
+</p>
+
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/213ed9ae-43aa-4561-8d17-0883d6507a5b)
+
+
+<p align="center">
 
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/81363578-81d0-4989-ad5e-6725943434f4)
 
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/1e95e134-3f86-420b-a248-5dc0a6d0a12f)
+
+Figure 2.1.1: The normal (left circuit) and faulty (right circuit) topologies of T1 for signal command 1010 and 1000.
+
+</p>
+
+<p align="center">
 
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/bf40088c-807d-4707-8fe4-ab5b79fdd3c7)
 
@@ -327,9 +383,14 @@ Viewing the two papers, a comprehensive understanding of rectifiers can be forme
 
 Figure 2.1.2: The normal (left circuit) and faulty (right circuit) topologies of T1 for signal command 1001.
 
+</p>
+
+<p align="center">
+
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/229e0d49-93fc-44af-a0f6-42b829ed8e9e)
 
 Figure 2.1.3: Paper’s simulation in both states of T1 (IGBT open-circuit t = 1 s): (a) Grid voltage and catenary current waveforms (UN/V,iN/V), (b) DC-link voltage waveform (Udc/V).
+
 
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/14c06276-44cf-43f9-9585-709962e4ef8a)
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/11b26c11-644e-4a55-8685-d4dbc642d091)
@@ -357,9 +418,11 @@ Figure 2.4.1: Traction Circuit constructed in Simulink.
 Figure 2.4.2: SIMULINK’s catenary Current waveform when T1 when it is optimal (t = 0s) and when it is faulty (t = 0.25s).
 
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/3378e8cd-c461-4ebc-82c3-7101997232a7)
+
 Figure 2.4.3: SIMULINK’s Grid Voltage UN.
 
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/a11756af-fece-4c9f-8285-ae0792454bce)
+
 Figure 2.4.4: SIMULINK’s Pulse generated at T1.
 
 
@@ -368,6 +431,7 @@ Figure 2.4.4: SIMULINK’s Pulse generated at T1.
 Figure 2.4.5: SIMULINK’s DC-link voltage Udc waveform.
 
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/d4b4f530-9383-4d94-bcbb-71f82c3a68ab)
+
 Figure 3.1: PWM boost rectifier (Mitra & Chowdhuri, 2016)
 
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/3188b3ee-b8f7-4474-8430-fcdeef87ecff)
@@ -375,14 +439,19 @@ Figure 3.1: PWM boost rectifier (Mitra & Chowdhuri, 2016)
 Figure 3.2: S2 is on and D4 is active (Mitra & Chowdhuri, 2016)
 
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/59696807-497e-4c38-b9f3-820375d86bb9)
+
 Figure 3.3: S4 is off and D1 and D4 is active (Mitra & Chowdhuri, 2016)
 
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/781733b0-9500-40c4-937d-c2902a85c81a)
+
 Figure 3.4: S4 is on and D2 is active (Mitra & Chowdhuri, 2016)
 
 
 ![image](https://github.com/EngrIbrahimAdnan/TrainPowerConverterSim/assets/123921774/f1216781-6a20-408d-9786-c2ed59498aa1)
+
 Figure 3.5: S4 is off and D2 and D3 is active (Mitra & Chowdhuri, 2016)
+</p>
+
 
 ## References:
 1. Gou, B. et al (May 2016). “An Open-Switch Fault Diagnosis Method for Single-Phase PWM Rectifier Using a Model-Based Approach in High-Speed Railway Electrical Traction Drive System”. IEEE transactions on power electronics, 31(5), 3816-3826. https://doi.org/10.1109/TPEL.2015.2465299
