@@ -169,48 +169,65 @@ To simulate the theoretical part, the traction circuit is constructed in MATLAB�
 Starting from the left side of the circuit, the grid voltage is shown. Since ground must be included into the circuit under SIMULINK’s environment, the grid voltage is split into two to satisfy such a requirement. 
 
 
-In the paper, the grid voltage UN is taken to be 1550 Vrms. However, due to MATLAB’s interface, AC source voltages do not take in RMS values. Therefore, under trial and error, the AC voltage source is estimated to be 2107 V, which is verified to be 1550 when converted back to RMS format as shown in the circuit.
-Revisiting the beginning of circuit analysis, the command signal is considered to be 1010 when T1 is under investigation. To replicate that instant, the simulation is set to 0.5 seconds where the first 0.25 seconds corresponds to the IGBT functions accordingly (15 V is applied to T1) while the second half is when T1 open-circuited (0 V is applied to T1). In particular, 15 V is chosen since it is the recommended voltage at IGBT’s gate. In contrast to T1, T2 is fed a constant 15 V while T3 and T4 are open circuited (grounded). The rest of the component values are taken from the paper which are irrelevant to the discussion.
+In the paper, the grid voltage $U_N$ is taken to be 1550 $V_{rms}$. However, due to MATLAB’s interface, AC source voltages do not take in RMS values. Therefore, under trial and error, the AC voltage source is estimated to be 2107 V, which is verified to be 1550 when converted back to RMS format as shown in the circuit.
 
 
-Figure 2.4.2 provides the catenary current waveform of the constructed circuit when T1 is both normal and faulty. In comparison with figure 2.1.3, the magnitude of the simulated catenary current does not match the paper’s catenary current in the instant of 1010. Moreover, when T1 is open-circuited (after the 0.25 seconds mark), not only does the waveform seem to become more negative, there also appears to be a discrepancy with the distorted region. In the theoretical analysis, the waveform is distorted only when the waveform is negative due to the inductor-capacitor path taken. However, figure 2.4.2 shows the waveform to be distorted when the current is positive. Furthermore, Figures 2.4.3 and 2.4.4 show the grid voltage UN and the pulse generated at T1, respectively, verifying the inputs to be precisely accurate.
-Figure 2.4.5 showcases the dc-link voltage. In contrast with figure 2.1.3, the waveform simulated is a complete mismatch to the paper’s result. By increasing the runtime when T1 is faulty, SIMULINK’s waveform settles at 4000 V whereas the paper’s waveform settles at 3000 V. Additionally, the dc-link voltage is measured to be 6.2 V when  T1 is normal, further strengthening the mismatch.
+Revisiting the beginning of circuit analysis, the command signal is considered to be 1010 when $T_1$ is under investigation. To replicate that instant, the simulation is set to 0.5 seconds where the first 0.25 seconds corresponds to the IGBT functions accordingly (15 V is applied to $T_1$) while the second half is when $T_1$ open-circuited (0 V is applied to $T_1$). In particular, 15 V is chosen since it is the recommended voltage at IGBT’s gate. In contrast to $T_1$, $T_2$ is fed a constant 15 V while $T_3$ and $T_4$ are open circuited (grounded). The rest of the component values are taken from the paper which are irrelevant to the discussion.
+
+
+Figure 2.4.2 provides the catenary current waveform of the constructed circuit when $T_1$ is both normal and faulty. In comparison with figure 2.1.3, the magnitude of the simulated catenary current does not match the paper’s catenary current in the instant of 1010. Moreover, when $T_1$ is open-circuited (after the 0.25 seconds mark), not only does the waveform seem to become more negative, there also appears to be a discrepancy with the distorted region. 
+
+
+In the theoretical analysis, the waveform is distorted only when the waveform is negative due to the inductor-capacitor path taken. However, figure 2.4.2 shows the waveform to be distorted when the current is positive. Furthermore, Figures 2.4.3 and 2.4.4 show the grid voltage $U_N$ and the pulse generated at $T_1$, respectively, verifying the inputs to be precisely accurate.
+
+
+Figure 2.4.5 showcases the dc-link voltage. In contrast with figure 2.1.3, the waveform simulated is a complete mismatch to the paper’s result. By increasing the runtime when $T_1$ is faulty, SIMULINK’s waveform settles at 4000 V whereas the paper’s waveform settles at 3000 V. Additionally, the dc-link voltage is measured to be 6.2 V when $T_1$ is normal, further strengthening the mismatch.
+
+
 Despite adjusting the values of on-state resistance and off-state conductance with various threshold voltages for the IGBT, the result remains a mismatch. Similarly, modifying diode’s forward voltage, On-resistance and off-conductance gave similar results. Due to this obstacle, the rest of the paper is not followed through all the way. Furthermore, other circuit analyses, such as power efficiency across the switches, are not calculated due to this phenomenon’s presence.
-	Second Paper:
+
+## Second Paper:
 Analyzing the aforementioned circuit shown in Figure 3.1, the second paper presents a compound of a full wave rectifier and a boost converter (Mitra & Chowduri, 2016).
 The purpose of this circuit is to convert the AC power to DC power in a controlled manner. In addition to conversion, DC output is regulated by PWMs which can be output within a range from 0 volts to a value above the rectified voltage source.
 
 
-●	Analysis:
-Boost Converter: 
-The overall circuit is a boost converter under closer examination. Consider the full wave rectifier as a switch, the remaining factors that are notable are the inductor in series with the voltage source, switch that shorts the circuit when active, and a capacitance and resistance load. This in its fundamental form is a boost converter where the switch controls the duty cycle of the circuit therefore controlling the output voltage.
+### Analysis:
+**Boost Converter:** The overall circuit is a boost converter under closer examination. Consider the full wave rectifier as a switch, the remaining factors that are notable are the inductor in series with the voltage source, switch that shorts the circuit when active, and a capacitance and resistance load. This in its fundamental form is a boost converter where the switch controls the duty cycle of the circuit therefore controlling the output voltage.
+
+
 Like an average boost converter when the switch off the inductor is being charged as well as the load capacitor and resistor. Once the switch is closed, the system becomes short circuited where the source voltage would charge the inductor. Once the switch is off again, the system would have more power in the system as it would be betting voltage from the voltage source as well as the inductor itself.
-Thyristors and PWMs: 
-Thyristors are the core component of this circuit that essentially act like a switch for the overall boost converter. The thyristors are switches that are voltage controlled, having the thyristors on and off at a set frequency a PWM can be generated. When a singular switch is turned on, i.e. S2 in Figure 3.2, the load would have 0V as the active diode would direct the current back to the voltage source. After the switch S2 is off after a given time, the load would obtain the positive AC magnitude. 
-Once the AC signal hits 0V, the circuit's AC source would output the negative voltage which would be rectified due to the full wave bridge rectifier. However, similar to the of Figure 3.2, as seen in Figure 3.4, switch S4 would be on and therefore driving the load to a voltage of 0V for a set amount of time. 
+
+
+**Thyristors and PWMs:** Thyristors are the core component of this circuit that essentially act like a switch for the overall boost converter. The thyristors are switches that are voltage controlled, having the thyristors on and off at a set frequency a PWM can be generated. When a singular switch is turned on, i.e. $S_2$ in Figure 3.2, the load would have 0V as the active diode would direct the current back to the voltage source. After the switch $S_2$ is off after a given time, the load would obtain the positive AC magnitude. 
+
+
+Once the AC signal hits 0V, the circuit's AC source would output the negative voltage which would be rectified due to the full wave bridge rectifier. However, similar to the of Figure 3.2, as seen in Figure 3.4, switch $S_4$ would be on and therefore driving the load to a voltage of 0V for a set amount of time. 
+
+
 When the switch is off after a given time, the load would obtain the absolute value of the negative AC magnitude. Thus, creating a PWM.
 
 
-Full Wave Bridge Rectifier: 
-When the switches are all off, the only device controlling the current flow are the four diodes which are active, depending on the direction of the current there would be two active diodes at a time both directing current for the load to receive positive voltage.
-Full Circuit: 
-The full circuit starts as an AC voltage input. Based on the switches that are active, the load would be driven to 0V which acts as a PWM. When the switches are inactive, the full wave bridge rectifier is implemented to convert the AC input into a DC output. 
+**Full Wave Bridge Rectifier:** When the switches are all off, the only device controlling the current flow are the four diodes which are active, depending on the direction of the current there would be two active diodes at a time both directing current for the load to receive positive voltage.
+
+**Full Circuit:** The full circuit starts as an AC voltage input. Based on the switches that are active, the load would be driven to 0V which acts as a PWM. When the switches are inactive, the full wave bridge rectifier is implemented to convert the AC input into a DC output. 
+
 Due to the configuration of the switch, inductor, capacitor, and load this output can be controlled to greater magnitudes of the AC voltage supplied. 
-Calculations:
-The flow of logic from the basic parameters of this circuit would allow better comprehension of the operations of this circuit. Initially, Assuming the supply voltage is VS to be sinusoidal, the AC side of the rectifier can be governed as by the following direction:
+
+
+**Calculations:** The flow of logic from the basic parameters of this circuit would allow better comprehension of the operations of this circuit. Initially, Assuming the supply voltage is $V_S$ to be sinusoidal, the AC side of the rectifier can be governed as by the following direction:
 
 
 $$ V_S = j \omega L_S I_{S_1} + V_{C_1} $$
 
 
-where IS1 and VC1 are the source current and the voltage across the converter, respectively, corresponding to the fundamental frequency (Mitra & Chowduri, 2016). 
+where $I_{S1}$ and $V_{C1}$ are the source current and the voltage across the converter, respectively, corresponding to the fundamental frequency (Mitra & Chowduri, 2016). 
 The voltage across the converter is generated by the PWM switching the dc bus voltage and can be equated as:
 
 
 $$ V_C = m_a V_{DC} $$
 
 
-Where ma is the amplitude of modulation index, which is V_sin/V_tri . Considering the voltage across the switches is important for the power loss across the entire system as it would determine the efficiency of this design due to switches not being ideal. 
+Where $m_a$ is the amplitude of modulation index, which is $\frac{V_{sin}}{V_{tri}}$. Considering the voltage across the switches is important for the power loss across the entire system as it would determine the efficiency of this design due to switches not being ideal. 
 Case 1: Switch S2 ON (Figure 3.2)
 When S2 is ON, the capacitor and load would be shortened and diode D4 would be active there for VC = 0. The voltage across the inductor can be expressed as:
 
